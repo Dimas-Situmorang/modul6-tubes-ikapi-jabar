@@ -9,30 +9,32 @@ class BerandaPage extends StatelessWidget {
   const BerandaPage({super.key});
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<IkapiStoreModel, StoreState>(builder: (context, model) => ListView(
-      padding: const EdgeInsets.all(16),
-      children: [
-        const _Hero(),
-        const SizedBox(height: 10),
-        Card(
-          color: Theme.of(context).colorScheme.surfaceContainerLow,
-          child: ListTile(
-            leading: Icon(
-              Icons.favorite_outline,
-              color: Theme.of(context).colorScheme.primary,
+    return BlocBuilder<IkapiStoreModel, StoreState>(
+      builder: (context, model) => ListView(
+        padding: const EdgeInsets.all(16),
+        children: [
+          const _Hero(),
+          const SizedBox(height: 10),
+          Card(
+            color: Theme.of(context).colorScheme.surfaceContainerLow,
+            child: ListTile(
+              leading: Icon(
+                Icons.favorite_outline,
+                color: Theme.of(context).colorScheme.primary,
+              ),
+              title: Text('${model.favoriteIds.length} buku tersimpan'),
+              subtitle: Text('${model.cartCount} buku di keranjang'),
             ),
-            title: Text('${model.favoriteIds.length} buku tersimpan'),
-            subtitle: Text('${model.cartCount} buku di keranjang'),
           ),
-        ),
-        const Text(
-          'Rekomendasi Buku',
-          style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
-        ),
-        const SizedBox(height: 8),
-        ...demoBooks.take(4).map((book) => _BookTile(book: book)),
-      ],
-    ));
+          const Text(
+            'Rekomendasi Buku',
+            style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+          ),
+          const SizedBox(height: 8),
+          ...demoBooks.take(4).map((book) => _BookTile(book: book)),
+        ],
+      ),
+    );
   }
 }
 
@@ -95,7 +97,9 @@ class _BookTile extends StatelessWidget {
   final Book book;
   @override
   Widget build(BuildContext context) {
-    final fav = context.select((IkapiStoreModel c) => c.state.isFavorite(book.id));
+    final fav = context.select(
+      (IkapiStoreModel c) => c.state.isFavorite(book.id),
+    );
     return Card(
       color: Theme.of(context).colorScheme.surface,
       child: ListTile(
@@ -195,28 +199,31 @@ class _DetailBukuPageState extends State<DetailBukuPage> {
 class FavoritPage extends StatelessWidget {
   const FavoritPage({super.key});
   @override
-  Widget build(BuildContext context) => BlocBuilder<IkapiStoreModel, StoreState>(
-    builder: (context, model) => ListView(
-      padding: const EdgeInsets.all(16),
-      children: [
-        const Text(
-          'Favorit Saya',
-          style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
-        ),
-        const SizedBox(height: 8),
-        if (model.favorites.isEmpty)
-          const Card(
-            child: ListTile(
-              title: Text('Belum ada buku favorit'),
-              subtitle: Text('Tekan ikon hati pada buku untuk menyimpannya.'),
+  Widget build(BuildContext context) =>
+      BlocBuilder<IkapiStoreModel, StoreState>(
+        builder: (context, model) => ListView(
+          padding: const EdgeInsets.all(16),
+          children: [
+            const Text(
+              'Favorit Saya',
+              style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
             ),
-          ),
-        ...model.favorites.map((book) => _BookTile(book: book)),
-        const SizedBox(height: 16),
-        Text('Keranjang: ${model.cartCount} buku'),
-      ],
-    ),
-  );
+            const SizedBox(height: 8),
+            if (model.favorites.isEmpty)
+              const Card(
+                child: ListTile(
+                  title: Text('Belum ada buku favorit'),
+                  subtitle: Text(
+                    'Tekan ikon hati pada buku untuk menyimpannya.',
+                  ),
+                ),
+              ),
+            ...model.favorites.map((book) => _BookTile(book: book)),
+            const SizedBox(height: 16),
+            Text('Keranjang: ${model.cartCount} buku'),
+          ],
+        ),
+      );
 }
 
 class KeranjangPage extends StatelessWidget {
@@ -315,4 +322,3 @@ class _Hero extends StatelessWidget {
     ),
   );
 }
-

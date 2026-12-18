@@ -46,7 +46,17 @@ class _KerangkaNavigasiState extends State<KerangkaNavigasi> {
             ],
           ),
           actions: [
-            BlocBuilder<ThemeCubit, ThemeMode>(builder: (context, mode) => IconButton(tooltip: 'Ubah tema', onPressed: () => context.read<ThemeCubit>().toggle(), icon: Icon(mode == ThemeMode.light ? Icons.dark_mode_outlined : Icons.light_mode_outlined))),
+            BlocBuilder<ThemeCubit, ThemeMode>(
+              builder: (context, mode) => IconButton(
+                tooltip: 'Ubah tema',
+                onPressed: () => context.read<ThemeCubit>().toggle(),
+                icon: Icon(
+                  mode == ThemeMode.light
+                      ? Icons.dark_mode_outlined
+                      : Icons.light_mode_outlined,
+                ),
+              ),
+            ),
             IconButton(
               tooltip: 'Keranjang',
               onPressed: () =>
