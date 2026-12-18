@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../models/book.dart';
@@ -104,15 +104,27 @@ class _BookTile extends StatelessWidget {
       color: Theme.of(context).colorScheme.surface,
       child: ListTile(
         contentPadding: const EdgeInsets.all(8),
-        leading: SizedBox(width: 54, child: BookCover(book: book)),
+        leading: Container(
+          width: 46,
+          height: 56,
+          alignment: Alignment.center,
+          decoration: BoxDecoration(
+            color: book.color,
+            borderRadius: BorderRadius.circular(8),
+          ),
+          child: const Icon(Icons.menu_book_rounded, color: Colors.white),
+        ),
         title: Text(
           book.title,
           maxLines: 2,
           overflow: TextOverflow.ellipsis,
           style: const TextStyle(fontWeight: FontWeight.bold),
         ),
-        subtitle: Text('${book.author}\n${rupiah(book.price)}'),
-        isThreeLine: true,
+        subtitle: Text(
+          '${book.author} • ${rupiah(book.price)}',
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+        ),
         trailing: IconButton(
           tooltip: fav ? 'Hapus dari favorit' : 'Simpan favorit',
           icon: Icon(
@@ -128,9 +140,10 @@ class _BookTile extends StatelessWidget {
             AppRoutes.detail,
             arguments: book,
           );
-          if (context.mounted && result != null)
+          if (context.mounted && result != null) {
             ScaffoldMessenger.of(context)
                 .showSnackBar(SnackBar(content: Text(result.toString())));
+          }
         },
       ),
     );

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../models/store_model.dart';
@@ -28,7 +28,8 @@ class _KerangkaNavigasiState extends State<KerangkaNavigasi> {
       const pages = [BerandaPage(), KatalogPage(), FavoritPage()];
       return Scaffold(
         appBar: AppBar(
-          backgroundColor: Colors.white,
+          backgroundColor: Theme.of(context).colorScheme.surface,
+          foregroundColor: Theme.of(context).colorScheme.onSurface,
           surfaceTintColor: Colors.transparent,
           title: Row(
             children: [
